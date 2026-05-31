@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Love</title>
+
+<style>
+
+body{
+margin:0;
+background:#050505;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+font-family:Arial,sans-serif;
+}
+
+.heart{
+position:relative;
+width:500px;
+height:500px;
+}
+
+.text{
+position:absolute;
+color:#ff4d6d;
+font-size:14px;
+text-shadow:
+0 0 5px #ff4d6d,
+0 0 10px #ff003c;
+animation:pulse 2s infinite alternate;
+user-select:none;
+}
+
+@keyframes pulse{
+from{
+opacity:0.7;
+transform:scale(1);
+}
+to{
+opacity:1;
+transform:scale(1.05);
+}
+}
+
+.center{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+color:white;
+font-size:34px;
+font-weight:bold;
+text-shadow:
+0 0 10px white,
+0 0 20px #ff4d6d;
+z-index:10;
+text-align:center;
+width:100%;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="heart" id="heart">
+<div class="center">
+I love you
+</div>
+</div>
+
+<script>
+
+const heart=document.getElementById("heart");
+
+for(let i=0;i<250;i++){
+
+const span=document.createElement("span");
+
+span.className="text";
+
+span.innerText="I love you";
+
+const t=Math.random()*Math.PI*2;
+
+const x=16*Math.pow(Math.sin(t),3);
+
+const y=
+13*Math.cos(t)
+-5*Math.cos(2*t)
+-2*Math.cos(3*t)
+-Math.cos(4*t);
+
+span.style.left=`${250+x*13}px`;
+span.style.top=`${250-y*13}px`;
+
+heart.appendChild(span);
+
+}
+
+</script>
+
+</body>
+</html>
